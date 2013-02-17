@@ -10,6 +10,8 @@ To do so, we can:
 4. Emerge **mesa-9.1_rc1**
 5. Rebuild everything in the system with the new USE flags and also make sure that there are no stray binaries depending on libGL.so in the system by running **revdep-rebuild**
 
+Switching between Mesa software emulated OpenGL ES and the Mali400 binary drivers can be done by running "eselect opengl set --ignore-missing xorg-x11" (for Mesa) or "eselect opengl set --ignore-missing mali" (for the binary Mali driver).
+
 **The things that are known to work in this setup, while using GLES acceleration**
 
 * KDE 4.9.5 and KWin compositing window manager, see https://bugs.gentoo.org/show_bug.cgi?id=450678
