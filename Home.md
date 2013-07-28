@@ -1,1 +1,5 @@
-Welcome to the xf86-video-sunxifb wiki!
+Some random links to the applications, useful for testing.
+
+Compositing window managers:
+* https://github.com/chjj/compton (XRender)
+* https://github.com/linuxmint/muffin (GLESv2)
