@@ -62,3 +62,7 @@ The typical communication flow becomes:
  DRI2SwapBuffers (buffer X becomes visible)
 
 As every buffer is unconditionally requested every time, we automagically avoid the window resize bug.
+
+=== Useful tools ===
+
+http://xtrace.alioth.debian.org/
