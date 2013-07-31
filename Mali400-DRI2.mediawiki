@@ -43,7 +43,7 @@ DRI2GetBuffers always requests for a single BackLeft buffer. The allocation of t
  DRI2SwapBuffers (buffer B becomes visible)
  ...
 
-Now if we remember that the Mali blob only requests the BackLeft buffers, back to back requesting for the "same" buffer supposedly makes no sense. However in the Mali DRI2 dialect this has to be handled as depicted above (DRI2GetBuffers and DRI2SwapBuffers may be executed out of order).
+Now if we remember that the Mali blob only requests the BackLeft buffers, back to back requesting for the "same" buffer supposedly makes no sense. However in the Mali DRI2 dialect this has to be handled as depicted above (DRI2GetBuffers and DRI2SwapBuffers may be executed out of order relative to each other).
 
 Also in X11 desktop system, windows may be resized at any time. DRI2 specification describes DRI2InvalidateBuffers event, which is used to notify the client about such changes, so supposedly the client may request the new buffers with the new size. But the Mali blob simply ignores this event. Instead it performs GetGeometry polling to detect the window size change. This implementation is also buggy, and we may easily end up with a size mismatch for buffers A and B (see [[https://github.com/ssvb/xf86-video-sunxifb/commit/9e0a87319b90e3e364fde7cffd24662926f5a4fa]]). The following program can be used as a testcase: https://github.com/ssvb/xf86-video-sunxifb/blob/master/test/gles-rgb-cycle-demo.c (if the bug manifests itself, the order of changing colors is going to be messed up).
 
