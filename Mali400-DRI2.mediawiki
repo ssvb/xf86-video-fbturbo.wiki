@@ -47,6 +47,9 @@ Now if we remember that the Mali blob only requests the BackLeft buffers, back t
 
 Also in X11 desktop system, windows may be resized at any time. DRI2 specification describes DRI2InvalidateBuffers event, which is used to notify the client about such changes, so supposedly the client may request the new buffers with the new size. But the Mali blob simply ignores this event. Instead it performs GetGeometry polling to detect the window size change. This implementation is also buggy, and we may easily end up with a size mismatch for buffers A and B (see [[https://github.com/ssvb/xf86-video-sunxifb/commit/9e0a87319b90e3e364fde7cffd24662926f5a4fa]]). The following program can be used as a testcase: https://github.com/ssvb/xf86-video-sunxifb/blob/master/test/gles-rgb-cycle-demo.c (if the bug manifests itself, the order of changing colors is going to be messed up).
 
+About buffer swap throttling and vsync. Currently in xf86-video-sunxifb it is implemented by inserting 
+[https://github.com/ssvb/xf86-video-sunxifb/blob/789460c174ff70963b74771e8c1ab631c7106611/src/sunxi_mali_ump_dri2.c#L618 FBIO_WAITFORVSYNC ioctl into DRI2 CopyRegion function]. It gets called when taking care of the buffers swap (yeah, this is messy and maybe needs a cleanup). Whether the Mali blob waits for the DRI2BufferSwapComplete event or just happens to block on GetGeometry request is yet to be confirmed.
+
 === r3p2 blob ===
 
 The typical communication flow becomes:
@@ -65,4 +68,4 @@ As every buffer is unconditionally requested every time, we automagically avoid 
 
 === Useful tools ===
 
-http://xtrace.alioth.debian.org/
+[[http://xtrace.alioth.debian.org/]]
