@@ -1,0 +1,20 @@
+This page tries to explain the DRI2 dialect used in Mali400 drivers and the deviations from http://www.x.org/releases/X11R7.7/doc/dri2proto/dri2proto.txt
+
+{| class="wikitable"
+|+'''DRI2BUFFER structure interpretation'''
+|-
+|attachment
+|Always set to 1 (DRI2BufferBackLeft)
+|-
+|name
+|UMP buffer secure id
+|-
+|pitch
+|Row stride (must be a multiple of 8)
+|-
+|cpp
+|Number of bytes per pixel (4 for 32bpp)
+|-
+|flags
+|Starting offset inside of the UMP buffer
+|}
