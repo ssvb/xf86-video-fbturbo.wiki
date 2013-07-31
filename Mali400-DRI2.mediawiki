@@ -18,3 +18,31 @@ This page tries to explain the DRI2 dialect used in Mali400 drivers and the devi
 |flags
 |Starting offset inside of the UMP buffer
 |}
+
+=== r3p0 and r3p1 blobs ===
+
+The typical communication flow:
+
+ DRI2GetBuffers A
+ DRI2SwapBuffers (buffer A becomes visible)
+ DRI2GetBuffers B
+ DRI2SwapBuffers (buffer B becomes visible)
+ DRI2SwapBuffers (buffer A becomes visible)
+ DRI2SwapBuffers (buffer B becomes visible)
+ ...
+ DRI2SwapBuffers (buffer A becomes visible)
+ DRI2SwapBuffers (buffer B becomes visible)
+ ...
+
+DRI2GetBuffers always requests for a single BackLeft buffer. The allocation of two UMP buffers (let's call them A and B) is done by the DDX driver in Xorg server (see the DRI2BUFFER structure). The Mali blob draws something in these buffers and calls DRI2SwapBuffers to get them visible on screen. Looks simple so far? Now the following communication happens to be also valid (and does occur in practice sometimes):
+ DRI2GetBuffers A
+ DRI2GetBuffers B
+ DRI2SwapBuffers (buffer A becomes visible)
+ DRI2SwapBuffers (buffer B becomes visible)
+ DRI2SwapBuffers (buffer A becomes visible)
+ DRI2SwapBuffers (buffer B becomes visible)
+ ...
+
+Now if we remember that the Mali blob only requests the BackLeft buffers, back to back requesting for the "same" buffer supposedly makes no sense. However in the Mali DRI2 dialect this has to be handled as depicted above (DRI2GetBuffers and DRI2SwapBuffers may be executed out of order).
+
+Also in X11 desktop system, windows may be resized at any time. DRI2 specification describes DRI2InvalidateBuffers event, which is used to notify the client about such changes, so supposedly the client may request the new buffers with the new size. But the Mali blob simply ignores this event. Instead it performs GetGeometry polling to detect the window size change. This implementation is also buggy, and we may easily end up with a size mismatch for buffers A and B (see [[https://github.com/ssvb/xf86-video-sunxifb/commit/9e0a87319b90e3e364fde7cffd24662926f5a4fa]])
