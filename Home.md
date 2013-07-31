@@ -1,3 +1,5 @@
+[[MaliDRI2]]
+
 Some random links to the applications, useful for testing.
 
 Compositing window managers:
