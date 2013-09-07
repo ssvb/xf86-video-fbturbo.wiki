@@ -1,3 +1,4 @@
+[[Installation]]
 [[Mali400-DRI2]]
 
 Some random links to the applications, useful for testing.
