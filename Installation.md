@@ -1,0 +1,1 @@
+Check http://linux-sunxi.org/Binary_drivers
