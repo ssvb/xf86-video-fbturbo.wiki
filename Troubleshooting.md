@@ -16,3 +16,6 @@ make[1]: Leaving directory `/home/ubuntu/xf86-video-sunxifb'
 make: *** [all] Error 2
 `
 Do you have a solution ?
+
+Please report this bug at https://github.com/ssvb/xf86-video-sunxifb/issues
+I don't think that wiki is very convenientfor this purpose. Thanks --ssvb
