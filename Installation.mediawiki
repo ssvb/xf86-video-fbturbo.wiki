@@ -6,6 +6,11 @@ need to install a number of packages:
         sudo apt-get install build-essential xorg-dev xutils-dev x11proto-dri2-dev
         sudo apt-get install libltdl-dev libtool automake libdrm-dev
 
+Get the sources of xf86-video-fbturbo
+
+        git clone https://github.com/ssvb/xf86-video-fbturbo.git
+        cd xf86-video-fbturbo
+
 Compile by running:
 
         autoreconf -vi
