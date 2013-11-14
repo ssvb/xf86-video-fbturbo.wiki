@@ -3,7 +3,7 @@
 On a Debian-based system such as Debian Wheezy or Raspbian, you will
 need to install a number of packages:
 
-        sudo apt-get install build-essential xorg-dev xutils-dev x11proto-dri2-dev
+        sudo apt-get install git build-essential xorg-dev xutils-dev x11proto-dri2-dev
         sudo apt-get install libltdl-dev libtool automake libdrm-dev
 
 Get the sources of xf86-video-fbturbo
@@ -36,4 +36,4 @@ Check http://linux-sunxi.org/Binary_drivers
 
 The list of hardware suitable for this configuration:
 * [http://cubieboard.org/ Cubieboard] or anything else powered by Allwinner A10/A13/A20
-* [http://cubieboard.org/ ODROID-X/X2/U/U2]
+* [http://www.hardkernel.com/renewal_2011/main.php ODROID-X/X2/U/U2]
