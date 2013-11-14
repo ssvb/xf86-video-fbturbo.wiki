@@ -21,7 +21,7 @@ Then install:
 
         sudo make install
 
-and copy the default xorg.conf subfile to the right location:
+and copy the default xorg.conf subfile to the right location (if you already have /etc/X11/xorg.conf file, then it might make sense to backup it first):
 
         sudo cp xorg.conf /etc/X11/xorg.conf
 
